@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Guia Interativo de Lógica com JavaScript</title>
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        margin:0;
+        background:#8a086c;
+    }
+    header{
+        background:#5f0ab3;
+        color:palevioletred;
+        padding:20px;
+        text-align:center;
+        font-size:22px;
+        font-weight:bold;
+    }
+    section{
+        background:palevioletred;
+        margin:20px;
+        padding:20px;
+        border-radius:6px;
+        box-shadow:0 0 5px rgba(0,0,0,0.1);
+    }
+    h2{
+        color:#5f0ab3;
+        margin-top:0;
+    }
+    code, pre{
+        background:palevioletred;
+        padding:10px;
+        display:block;
+        border-radius:4px;
+        overflow-x:auto;
+    }
+    .playground{
+        margin-top:10px;
+    }
+    button{
+        background:#a50ab3;
+        color:palevioletred;
+        border:none;
+        padding:8px 16px;
+        border-radius:4px;
+        cursor:pointer;
+        margin-top:10px;
+    }
+    button:hover{
+        background:#8a086c;
+    }
+    input{
+        padding:6px;
+        width:100%;
+    }
+</style>
+</head>
+
+<body>
+
+<header>Guia Interativo de Lógica de Programação com JavaScript</header>
+
+
+<section id="variaveis">
+<h2>Variáveis e Tipos de Dados</h2>
+<p>Variáveis armazenam informações. Tipos comuns: <b>number, string, boolean, array, object</b>.</p>
+
+<h4>Exemplo de código:</h4>
+<pre><code>
+let nome = "Ana";
+let idade = 17;
+let aprovado = true;
+</code></pre>
+
+<div class="playground">
+    <input type="text" id="nomeInput" placeholder="Digite seu nome">
+    <button onclick="mostrarNome()">Mostrar nome</button>
+    <p id="nomeResultado"></p>
+</div>
+
+<script>
+function mostrarNome(){
+    let n = document.getElementById("nomeInput").value;
+    document.getElementById("nomeResultado").innerText = "Olá " + n;
+}
+</script>
+</section>
+
+
+
+<section>
+<h2>Arrays</h2>
+<p>Arrays armazenam vários valores em uma única variável.</p>
+
+<h4>Exemplo:</h4>
+<pre><code>
+let frutas = ["abacaxi", "banana", "uva"];
+console.log(frutas[1]); // banana
+</code></pre>
+
+<div class="playground">
+    <button onclick="arrayEx()">Mostrar array</button>
+    <p id="arrayOut"></p>
+</div>
+
+<script>
+function arrayEx(){
+    let frutas = ["Abacaxi", "Banana", "Uva", "Morango"];
+    document.getElementById("arrayOut").innerText = frutas.join(", ");
+}
+</script>
+</section>
+
+
+
+<section>
+<h2>Operadores Matemáticos</h2>
+
+<p>Usados para cálculos: +, -, *, /.</p>
+
+<pre><code>
+let soma = 10 + 5; // 15
+let mult = 3 * 2; // 6
+</code></pre>
+
+<div class="playground">
+    <input type="number" id="n1" placeholder="Número 1">
+    <input type="number" id="n2" placeholder="Número 2">
+    <button onclick="somar()">Somar</button>
+    <p id="resSomar"></p>
+</div>
+
+<script>
+function somar(){
+    let a = Number(document.getElementById("n1").value);
+    let b = Number(document.getElementById("n2").value);
+    document.getElementById("resSomar").innerText = "Resultado: " + (a+b);
+}
+</script>
+</section>
+
+
+
+
+<section>
+<h2>Operadores Relacionais</h2>
+<p>Comparam valores: ==, ===, !=, >, &lt;, etc.</p>
+
+<pre><code>
+console.log(10 > 5); // true
+console.log(10 == "10"); // true
+console.log(10 === "10"); // false
+</code></pre>
+</section>
+
+
+
+<section>
+<h2>Operadores Lógicos</h2>
+
+<p>Combinam expressões booleanas: AND (&&), OR (||), NOT (!)</p>
+
+<pre><code>
+console.log(true && false); // false
+console.log(true || false); // true
+console.log(!true); // false
+</code></pre>
+</section>
+
+
+
+<section>
+<h2>Estrutura Condicional IF/Else</h2>
+
+<p>Executa código baseado em condições.</p>
+
+<pre><code>
+let nota = 7;
+if(nota >= 6){
+    console.log("Aprovado");
+}else{
+    console.log("Reprovado");
+}
+</code></pre>
+
+<div class="playground">
+    <input type="number" id="nota" placeholder="Digite a nota">
+    <button onclick="avaliar()">Avaliar</button>
+    <p id="resNota"></p>
+</div>
+
+<script>
+function avaliar(){
+    let n = Number(document.getElementById("nota").value);
+    document.getElementById("resNota").innerText =
+        n >= 6 ? "Aprovado" : "Reprovado";
+}
+</script>
+</section>
+
+
+
+
+<section>
+<h2>Switch/Case</h2>
+
+<p>Seleciona entre múltiplas opções.</p>
+
+<pre><code>
+let cor = "vermelho";
+switch(cor){
+    case "azul": console.log("Legal");
+    break;
+    default: console.log("Sem opinião");
+}
+</code></pre>
+</section>
+
+
+
+
+<section>
+<h2>Estrutura de Repetição While</h2>
+
+<pre><code>
+let i = 0;
+while(i < 3){
+    console.log(i);
+    i++;
+}
+</code></pre>
+</section>
+
+
+
+
+<section>
+<h2>Estrutura de Repetição For</h2>
+
+<pre><code>
+for(let i=0; i<5; i++){
+    console.log(i);
+}
+</code></pre>
+</section>
+
+
+
+
+<section>
+<h2>Estrutura de Repetição Do/While</h2>
+
+<pre><code>
+let i = 0;
+do{
+    console.log(i);
+    i++;
+}while(i<3);
+</code></pre>
+</section>
+
+
+
+
+<section>
+<h2>Estrutura de Repetição ForEach</h2>
+
+<pre><code>
+let nums = [1,2,3];
+nums.forEach(n => console.log(n));
+</code></pre>
+</section>
+
+
+
+<section>
+<h2>Funções em JavaScript</h2>
+
+<pre><code>
+function somar(a,b){
+    return a+b;
+}
+
+console.log(somar(6,4)); // 10
+</code></pre>
+
+<div class="playground">
+    <input type="number" id="fa" placeholder="Número 1">
+    <input type="number" id="fb" placeholder="Número 2">
+    <button onclick="calc()">Somar Função</button>
+    <p id="fres"></p>
+</div>
+
+<script>
+function calc(){
+    let a = Number(document.getElementById("fa").value);
+    let b = Number(document.getElementById("fb").value);
+    document.getElementById("fres").innerText = somar2(a,b);
+}
+
+function somar2(x,y){ return x+y;}
+</script>
+</section>
+
+<footer style="text-align:center; padding:20px; background:#8a086c; margin-top:20px;">
+    
+</footer>
+
+</body>
+</html>
